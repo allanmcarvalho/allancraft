@@ -1,0 +1,10 @@
+{
+  "name": "allanmcarvalho/allancraft",
+  "description": "Uma coleção modular de skills e boas práticas para desenvolvimento web com agentes de IA.",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "laravel/boost": "^2.0",
+    "artisan-toolbox/maintainer": "^1.15"
+  }
+}

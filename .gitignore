@@ -1,0 +1,25 @@
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Credenciais e configurações locais
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.codex/config.local.toml
+
+# Links locais gerados pelo instalador
+/.agents/skills/
+/.claude/skills/
+
+# Cache e dependências de ferramentas
+__pycache__/
+*.pyc
+node_modules/
+vendor/
+.cache/
+coverage/
+/.allancraft-sync-*/
+/config/maintainer_secrets.php

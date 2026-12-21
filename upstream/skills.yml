@@ -1,0 +1,6 @@
+# Caminhos relativos à raiz do AllanCraft. A versão e a origem vêm dos submódulos Git.
+skills:
+  - upstream/pstack/skills/architect
+  - upstream/mattpocock-skills/skills/engineering/codebase-design
+  - upstream/vuejs-ai-skills/skills/vue-best-practices
+  - upstream/vuejs-ai-skills/skills/vue-options-api-best-practices
