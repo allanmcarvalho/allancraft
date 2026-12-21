@@ -38,7 +38,11 @@ def build_import(source, staging)
 
   destination = File.join(staging, name)
   FileUtils.cp_r(source, destination)
-  FileUtils.cp(File.join(upstream_root, 'LICENSE'), File.join(destination, 'LICENSE.upstream'))
+  license = [source, upstream_root].product(['LICENSE', 'LICENSE.md', 'LICENSE.txt'])
+    .map { |directory, filename| File.join(directory, filename) }
+    .find { |file| File.file?(file) }
+  abort "Licença ausente na skill ou no repositório externo: #{source}" unless license
+  FileUtils.cp(license, File.join(destination, 'LICENSE.upstream'))
   File.write(File.join(destination, 'UPSTREAM.yml'), {
     'repository' => url,
     'revision' => revision,

@@ -1,0 +1,4 @@
+---
+repository: https://github.com/supabase/agent-skills.git
+revision: c9be0e931b7930f7d02126d04774d904c381e7d7
+path: upstream/supabase-agent-skills/skills/supabase-postgres-best-practices

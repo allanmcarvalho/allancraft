@@ -75,10 +75,15 @@ Se o projeto utiliza `CLAUDE.md`, adicione `@AGENTS.md` para compartilhar as ins
 | --- | --- |
 | `allancraft` | Fluxo geral e seleção das skills pertinentes |
 | `allancraft-architecture` | Arquitetura pragmática, responsabilidades, módulos e contratos |
-| `allancraft-frontend` | Interface, estilos, acessibilidade e UX |
+| `allancraft-stack` | Seleção de ferramentas, pacotes, infraestrutura e fontes oficiais |
+| `allancraft-frontend` | Direção visual, design profissional, mobile-first, acessibilidade, UX e validação no navegador |
+| `allancraft-seo` | SEO técnico, metadados, renderização e indexação de páginas públicas |
+| `allancraft-php` | Tipagem, recursos da linguagem PHP e qualidade do código |
 | `allancraft-laravel` | Backend Laravel e PHP |
 | `allancraft-inertia` | Integração entre backend e frontend com Inertia |
 | `allancraft-vue` | Componentes, reatividade e estado Vue.js |
+| `allancraft-vueuse` | Reutilização do catálogo VueUse e APIs do navegador |
+| `allancraft-postgresql` | PostgreSQL, schemas, consultas, índices e migrações |
 | `allancraft-testing` | Testes e verificação do comportamento |
 | `allancraft-git` | Git, repositórios e configurações compartilhadas |
 
@@ -104,12 +109,22 @@ O AllanCraft usa submódulos Git em `upstream/` para preservar a origem e a revi
 
 | Origem | Integração |
 | --- | --- |
-| [backnotprop/pstack](https://github.com/backnotprop/pstack) (MIT) | `architect`, consultada em decisões arquiteturais pela `allancraft-architecture` |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack) (MIT) | `architect` para arquitetura, `tdd` e princípios de comportamento observável, evidência, causa raiz e unidades verificáveis para `allancraft-testing` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) | `codebase-design`, consultada para planejar interfaces e responsabilidades |
+| [spatie/guidelines-skills](https://github.com/spatie/guidelines-skills) (MIT) | `spatie-laravel-php`, consultada para estilo e convenções PHP/Laravel |
+| [AsyrafHussin/agent-skills](https://github.com/AsyrafHussin/agent-skills) (MIT) | `php-best-practices`, consultada para práticas específicas da linguagem PHP |
+| [vueuse/skills](https://github.com/vueuse/skills) (MIT) | `vueuse-functions`, catálogo oficial de funções e referências individuais |
+| [supabase/agent-skills](https://github.com/supabase/agent-skills) (MIT) | `supabase-postgres-best-practices`, práticas PostgreSQL aplicáveis ao banco do projeto |
 | [vuejs-ai/skills](https://github.com/vuejs-ai/skills) (MIT, comunidade) | `vue-best-practices` e `vue-options-api-best-practices`, mantidas no submódulo `upstream/vuejs-ai-skills` |
+| [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0 para a skill selecionada) | `frontend-design`, direção visual e acabamento de interfaces |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) | `frontend-ui-engineering` e `accessibility-engineering`, construção e auditoria de interfaces |
 | [Laravel Boost](https://laravel.com/docs/boost) | Skills do ecossistema Laravel, incluindo Inertia e Pest, fornecidas pelo Boost de cada aplicação conforme as versões de seus pacotes |
 
 Mantenha as práticas específicas do AllanCraft nas skills próprias. Consulte a skill externa correspondente durante a tarefa e preserve sua atribuição.
+
+O [catálogo da stack](resources/boost/skills/allancraft-stack/references/packages.md) registra os pacotes preferidos, as skills que eles já fornecem e as referências oficiais para as demais ferramentas. Consulte também [infraestrutura e operação](resources/boost/skills/allancraft-stack/references/operations.md).
+
+Os padrões de [direção visual e usabilidade](resources/boost/skills/allancraft-frontend/references/design.md), [responsividade, acessibilidade e validação](resources/boost/skills/allancraft-frontend/references/quality.md) e [SEO](resources/boost/skills/allancraft-seo/SKILL.md) integram as referências do Nielsen Norman Group, W3C, Vercel, web.dev e Google Search Central às preferências do AllanCraft.
 
 ### Adicionar uma dependência
 
@@ -117,7 +132,7 @@ Mantenha as práticas específicas do AllanCraft nas skills próprias. Consulte 
 2. Adicione o repositório como submódulo em `upstream/<nome>` com `git submodule add <url> upstream/<nome>`.
 3. Registre os caminhos das skills desejadas em `upstream/skills.yml`.
 4. Referencie-as pelo nome na skill própria responsável pelo assunto.
-5. Execute `ruby scripts/skills.rb sync`, valide com `ruby scripts/skills.rb validate` e revise o import antes de versioná-lo. O repositório de origem deve fornecer o arquivo `LICENSE` na raiz.
+5. Execute `ruby scripts/skills.rb sync`, valide com `ruby scripts/skills.rb validate` e revise o import antes de versioná-lo. A skill ou o repositório de origem deve fornecer `LICENSE`, `LICENSE.md` ou `LICENSE.txt`. A licença específica da skill tem prioridade quando existir.
 
 ### Atualizar dependências
 

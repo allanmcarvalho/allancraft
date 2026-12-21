@@ -10,3 +10,27 @@
 	path = upstream/mattpocock-skills
 	url = https://github.com/mattpocock/skills.git
 	branch = main
+[submodule "upstream/spatie-guidelines-skills"]
+	path = upstream/spatie-guidelines-skills
+	url = https://github.com/spatie/guidelines-skills.git
+	branch = main
+[submodule "upstream/asyrafhussin-agent-skills"]
+	path = upstream/asyrafhussin-agent-skills
+	url = https://github.com/AsyrafHussin/agent-skills.git
+	branch = main
+[submodule "upstream/vueuse-skills"]
+	path = upstream/vueuse-skills
+	url = https://github.com/vueuse/skills.git
+	branch = main
+[submodule "upstream/supabase-agent-skills"]
+	path = upstream/supabase-agent-skills
+	url = https://github.com/supabase/agent-skills.git
+	branch = main
+[submodule "upstream/anthropic-skills"]
+	path = upstream/anthropic-skills
+	url = https://github.com/anthropics/skills.git
+	branch = main
+[submodule "upstream/addyosmani-agent-skills"]
+	path = upstream/addyosmani-agent-skills
+	url = https://github.com/addyosmani/agent-skills.git
+	branch = main

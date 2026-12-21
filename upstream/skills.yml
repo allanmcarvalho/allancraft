@@ -1,6 +1,18 @@
 # Caminhos relativos à raiz do AllanCraft. A versão e a origem vêm dos submódulos Git.
 skills:
   - upstream/pstack/skills/architect
+  - upstream/pstack/skills/tdd
+  - upstream/pstack/skills/principle-test-behavior-not-implementation
+  - upstream/pstack/skills/principle-prove-it-works
+  - upstream/pstack/skills/principle-fix-root-causes
+  - upstream/pstack/skills/principle-sequence-verifiable-units
   - upstream/mattpocock-skills/skills/engineering/codebase-design
+  - upstream/spatie-guidelines-skills/resources/boost/skills/spatie-laravel-php
+  - upstream/asyrafhussin-agent-skills/skills/php-best-practices
+  - upstream/vueuse-skills/skills/vueuse-functions
+  - upstream/supabase-agent-skills/skills/supabase-postgres-best-practices
   - upstream/vuejs-ai-skills/skills/vue-best-practices
   - upstream/vuejs-ai-skills/skills/vue-options-api-best-practices
+  - upstream/anthropic-skills/skills/frontend-design
+  - upstream/addyosmani-agent-skills/skills/frontend-ui-engineering
+  - upstream/addyosmani-agent-skills/skills/accessibility-engineering
