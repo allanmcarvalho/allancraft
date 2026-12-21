@@ -4,7 +4,13 @@
   "type": "library",
   "license": "proprietary",
   "require": {
+    "php": "^8.5",
     "laravel/boost": "^2.0",
     "artisan-toolbox/maintainer": "^1.15"
+  },
+  "autoload": {
+    "classmap": [
+      "src/AllanCraft.php"
+    ]
   }
 }

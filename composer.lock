@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d74b2c2071c84389496850417a2ba32c",
+    "content-hash": "c50178d5d14e312ae796f53ea7778d21",
     "packages": [
         {
             "name": "artisan-toolbox/maintainer",
@@ -6240,7 +6240,9 @@
     "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
-    "platform": {},
+    "platform": {
+        "php": "^8.5"
+    },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"
 }

@@ -1,6 +1,21 @@
-# AllanCraft
+<!-- MAINTAINER:README_HEAD:START -->
+<div id="maintainer-title" align="center">
+    <h1>AllanCraft</h1>
+</div>
 
-Uma coleção modular de skills, boas práticas e fluxos de trabalho para desenvolvimento web com agentes de IA, compatível com Claude Code e Codex.
+<p id="maintainer-badges" align="center">
+<a href="https://github.com/allanmcarvalho/allancraft/releases"><img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square" alt="version"></a>
+<a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-%5E8.5-777BB4?style=flat-square&amp;logo=php&amp;logoColor=white" alt="PHP"></a>
+<a href="https://laravel.com/docs/boost"><img src="https://img.shields.io/badge/Laravel%20Boost-2.x-FF2D20?style=flat-square&amp;logo=laravel&amp;logoColor=white" alt="Laravel Boost"></a>
+<a href="https://developers.openai.com/codex/skills/"><img src="https://img.shields.io/badge/Codex-compatible-111827?style=flat-square" alt="Codex"></a>
+<a href="https://code.claude.com/docs/en/skills"><img src="https://img.shields.io/badge/Claude%20Code-compatible-D97757?style=flat-square" alt="Claude Code"></a>
+<a href="https://github.com/allanmcarvalho/allancraft/actions/workflows/validate.yml?query=branch%3A1.x"><img src="https://img.shields.io/github/actions/workflow/status/allanmcarvalho/allancraft/validate.yml?branch=1.x&amp;label=Skills&amp;style=flat-square" alt="Skills validation"></a>
+</p>
+
+<p id="maintainer-description" align="center">
+    Uma coleção modular de skills, boas práticas e fluxos de trabalho para desenvolvimento web com agentes de IA, compatível com Claude Code e Codex.
+</p>
+<!-- MAINTAINER:README_HEAD:END -->
 
 ## Instalação em projetos Laravel
 
