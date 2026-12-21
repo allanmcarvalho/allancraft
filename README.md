@@ -4,7 +4,7 @@ Uma coleção modular de skills, boas práticas e fluxos de trabalho para desenv
 
 ## Instalação em projetos Laravel
 
-O Laravel Boost pode importar as skills diretamente do GitHub ou descobri-las por meio do Composer. O Composer é recomendado quando o projeto precisa registrar uma versão reproduzível do AllanCraft em seu `composer.lock` e receber atualizações pelo fluxo normal de dependências.
+O Laravel Boost pode importar as skills diretamente do GitHub ou descobri-las por meio do Composer. O Composer é recomendado porque distribui também a instrução de ativação automática e registra uma versão reproduzível do AllanCraft em seu `composer.lock`.
 
 ### Direto do GitHub
 
@@ -16,6 +16,8 @@ php artisan boost:add-skill allanmcarvalho/allancraft/resources/boost/skills --a
 ```
 
 O Boost baixa as skills para `.ai/skills/` e as sincroniza com os agentes configurados. Em repositórios privados, configure o acesso ao GitHub pelo mecanismo de autenticação do Boost (`boost.github.token` ou `services.github.token`).
+
+O `boost:add-skill` importa as skills, mas não as guidelines do pacote. Copie o conteúdo de [resources/boost/guidelines/core.blade.php](resources/boost/guidelines/core.blade.php) para `.ai/guidelines/allancraft.md` da aplicação e execute `php artisan boost:update` com guidelines e skills habilitadas. Assim a instrução chega aos arquivos de contexto dos agentes e ativa o AllanCraft em tarefas pertinentes.
 
 Para atualizar as cópias importadas, execute novamente `boost:add-skill` e confirme as substituições, ou use `--all --force` quando quiser substituir todas as skills desse catálogo. O `boost:update` sincroniza as cópias locais. Na versão 2.11.2, ele ainda não busca novas revisões dos repositórios remotos registrados pelo comando de importação. Veja [laravel/boost#701](https://github.com/laravel/boost/issues/701).
 
@@ -29,7 +31,9 @@ composer require allanmcarvalho/allancraft:dev-main --dev
 php artisan boost:install
 ```
 
-Selecione o AllanCraft entre os pacotes disponibilizados pelo Boost, habilite a instalação de skills e selecione Codex e Claude Code. Se o Boost já estiver configurado, execute `php artisan boost:update` e aceite a descoberta do novo pacote.
+Selecione o AllanCraft entre os pacotes disponibilizados pelo Boost, habilite a instalação de guidelines e skills e selecione Codex e Claude Code. Se o Boost já estiver configurado, execute `php artisan boost:update` e aceite a descoberta do novo pacote. Confira a seção `AllanCraft` nos arquivos de contexto gerados e `allancraft/SKILL.md` nas skills instaladas.
+
+Ao migrar de importação GitHub para Composer, retire ou atualize apenas as antigas cópias do AllanCraft em `.ai/skills/` e a guideline personalizada adicionada na instalação direta do GitHub. Cópias locais têm precedência no Boost e podem esconder uma versão recebida via Composer.
 
 Para atualizar um projeto Laravel:
 
@@ -50,24 +54,24 @@ cd allancraft
 ruby scripts/skills.rb install
 ```
 
-O instalador cria links individuais em `~/.agents/skills/` (Codex) e `~/.claude/skills/` (Claude Code). Os dois agentes leem os arquivos do mesmo clone. Links já corretos são mantidos e outros arquivos são preservados em caso de conflito.
+O instalador cria links individuais em `~/.agents/skills/` (Codex) e `~/.claude/skills/` (Claude Code). Os dois agentes leem os arquivos do mesmo clone. Também instala uma instrução curta de ativação em `~/.codex/AGENTS.md` (ou no diretório `CODEX_HOME`) e `~/.claude/CLAUDE.md`. Se houver `AGENTS.override.md` ativo, usa o arquivo de contexto efetivo do Codex. A instalação repetida atualiza somente o bloco gerenciado e mantém as instruções existentes.
 
-Para instalar somente em um projeto, execute `ruby scripts/skills.rb install --project /caminho/do/projeto`. Esse modo usa as pastas `.agents/skills/` e `.claude/skills/` daquele projeto. Prefira a instalação pelo Boost em projetos Laravel para que o Boost gerencie as cópias locais. Evite manter simultaneamente a mesma skill em escopo global e no projeto quando quiser que a versão do projeto determine as instruções efetivas.
+Links já corretos são mantidos. Se você já usa skills externas distribuídas pelo AllanCraft, como as do pstack, execute `ruby scripts/skills.rb install --global --skip-existing-external` para preservar esses destinos e instalar as demais skills. O comando informa quais skills foram preservadas e onde estão as cópias versionadas. Colisões com skills próprias do AllanCraft continuam exigindo resolução antes da instalação.
+
+Para instalar somente em um projeto, execute `ruby scripts/skills.rb install --project /caminho/do/projeto`. Esse modo usa as pastas `.agents/skills/` e `.claude/skills/` daquele projeto e configura `AGENTS.md` e `CLAUDE.md`, preservando as instruções existentes. Prefira a instalação pelo Boost em projetos Laravel para que o Boost gerencie as cópias locais. Evite manter simultaneamente a mesma skill em escopo global e no projeto quando quiser que a versão do projeto determine as instruções efetivas.
 
 Abra uma nova sessão se as skills recém-instaladas não aparecerem.
 
 ## Uso
 
+Com a instrução de ativação instalada, solicite o trabalho normalmente, por exemplo, “Crie um cadastro de clientes com listagem responsiva e controle de acesso”. Por padrão o agente deve carregar `allancraft` e as áreas necessárias, sem precisar citar a skill no pedido. O contexto do projeto continua prevalecendo e tarefas sem relação com desenvolvimento não precisam dessas regras.
+
+Você também pode invocar a skill explicitamente:
+
 - Codex: `$allancraft Implemente o cadastro de clientes.`
 - Claude Code: `/allancraft Implemente o cadastro de clientes.`
 
-Para orientar a seleção das skills em tarefas web, inclua esta instrução no `AGENTS.md` do projeto.
-
-```markdown
-Em tarefas de desenvolvimento web, carregue a skill allancraft e as skills especializadas relevantes.
-```
-
-Se o projeto utiliza `CLAUDE.md`, adicione `@AGENTS.md` para compartilhar as instruções com o Claude Code.
+Por depender da seleção do agente, teste a ativação em uma sessão nova sem mencionar a skill. Para uma instalação manual, use a [instrução de ativação](resources/boost/guidelines/core.blade.php) nos arquivos de contexto efetivos do Codex e Claude Code. Em projetos com `CLAUDE.md` importando `@AGENTS.md`, uma única cópia da instrução compartilhada é suficiente.
 
 ## Estrutura
 
@@ -161,7 +165,9 @@ Os links existentes acompanham as mudanças no clone. O instalador cria os links
 
 ## Contribuir
 
-Registre uma prática quando ela mudar uma decisão na implementação de uma tarefa real. Coloque a regra na skill responsável e mantenha o texto principal curto. Valide as referências, exercite a mudança em um projeto e execute `ruby scripts/skills.rb validate` antes do commit.
+Registre uma prática quando ela mudar uma decisão na implementação de uma tarefa real. Coloque a regra na skill responsável e mantenha o texto principal curto. Valide as referências, exercite a mudança em um projeto e execute `ruby scripts/skills.rb validate` e `ruby scripts/test_skills.rb` antes do commit.
+
+Use os [cenários de avaliação](docs/avaliacao-skills.md) para conferir descoberta e decisões do agente em tarefas representativas, inclusive a ativação implícita.
 
 As convenções para editar este repositório ficam em `AGENTS.md`. O `CLAUDE.md` reutiliza esse arquivo.
 

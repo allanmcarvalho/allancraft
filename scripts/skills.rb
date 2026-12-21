@@ -6,6 +6,9 @@ require 'yaml'
 
 ROOT = File.expand_path('..', __dir__)
 SKILLS = File.join(ROOT, 'resources', 'boost', 'skills')
+GUIDELINE = File.join(ROOT, 'resources', 'boost', 'guidelines', 'core.blade.php')
+ACTIVATION_START = '<!-- allancraft-activation:start -->'
+ACTIVATION_END = '<!-- allancraft-activation:end -->'
 
 def skill_paths
   Dir.glob(File.join(SKILLS, '*')).select { |path| File.directory?(path) }.sort
@@ -100,6 +103,12 @@ def validate_skills(paths)
   names = paths.map { |path| File.basename(path) }
   abort 'Há nomes de skill duplicados.' unless names.uniq == names
 
+  router = File.read(File.join(SKILLS, 'allancraft', 'SKILL.md'))
+  sectors = names.grep(/\Aallancraft-/).sort
+  routed = router.lines.grep(/^\|/).flat_map { |line| line.scan(/`(allancraft-[a-z0-9-]+)`/).flatten }.uniq.sort
+  abort "Setores ausentes no roteador: #{(sectors - routed).join(', ')}" unless (sectors - routed).empty?
+  abort 'Instrução de ativação do AllanCraft ausente.' unless File.file?(GUIDELINE) && File.read(GUIDELINE).include?('`allancraft`')
+
   paths.each do |directory|
     file = File.join(directory, 'SKILL.md')
     abort "Skill ausente: #{file}. Execute git submodule update --init --recursive." unless File.file?(file)
@@ -134,7 +143,47 @@ def validate_skills(paths)
   puts "Skills válidas: #{names.join(', ')}"
 end
 
-def install_skills(paths, target)
+def activation_content(path)
+  content = File.exist?(path) ? File.read(path) : ''
+  guideline = File.read(GUIDELINE).strip
+  block = "#{ACTIVATION_START}\n#{guideline}\n#{ACTIVATION_END}"
+  if content.include?(ACTIVATION_START) || content.include?(ACTIVATION_END)
+    pattern = /#{Regexp.escape(ACTIVATION_START)}.*?#{Regexp.escape(ACTIVATION_END)}/m
+    abort "Bloco de ativação inválido: #{path}" unless content.scan(pattern).size == 1 &&
+      content.scan(ACTIVATION_START).size == 1 && content.scan(ACTIVATION_END).size == 1
+
+    return content.sub(pattern) { block }
+  end
+  return content if content.include?(guideline)
+
+  separator = content.empty? ? '' : content.end_with?("\n") ? "\n" : "\n\n"
+  "#{content}#{separator}#{block}\n"
+end
+
+def activation_files(target, global:)
+  codex_home = ENV['CODEX_HOME']
+  codex_directory = global ? File.expand_path(codex_home.to_s.empty? ? File.join(target, '.codex') : codex_home) : target
+  override = File.join(codex_directory, 'AGENTS.override.md')
+  agents = File.file?(override) && File.size(override).positive? ? override : File.join(codex_directory, 'AGENTS.md')
+  claude = global ? File.join(target, '.claude', 'CLAUDE.md') : File.join(target, 'CLAUDE.md')
+  files = { agents => activation_content(agents) }
+
+  if !global && File.basename(agents) == 'AGENTS.md'
+    if File.file?(claude) && File.file?(agents) && File.identical?(claude, agents)
+      return files
+    end
+    if File.file?(claude) && File.read(claude).lines.any? { |line| ['@AGENTS.md', '@./AGENTS.md'].include?(line.strip) }
+      return files
+    end
+    unless File.exist?(claude) || File.symlink?(claude)
+      return files.merge(claude => "@AGENTS.md\n")
+    end
+  end
+
+  files.merge(claude => activation_content(claude))
+end
+
+def install_skills(paths, target, global: false, skip_existing_external: false)
   destinations = ['.agents', '.claude'].map { |client| File.join(target, client, 'skills') }
   links = destinations.flat_map do |directory|
     paths.map { |source| [source, File.join(directory, File.basename(source))] }
@@ -145,11 +194,19 @@ def install_skills(paths, target)
 
     !File.symlink?(destination) || !File.exist?(destination) || File.realpath(destination) != File.realpath(source)
   end
+  if skip_existing_external
+    preserved, conflicts = conflicts.partition { |source, _| File.file?(File.join(source, 'UPSTREAM.yml')) }
+    preserved.each do |source, destination|
+      warn "Skill externa existente preservada: #{destination}. Cópia versionada em #{source}."
+    end
+    links -= preserved
+  end
   unless conflicts.empty?
     conflicts.each { |_, destination| warn "Destino já ocupado: #{destination}" }
-    abort 'Instalação interrompida. Resolva os conflitos preservando as skills existentes.'
+    abort 'Instalação interrompida. Para preservar apenas skills externas existentes, use --skip-existing-external.'
   end
 
+  instructions = activation_files(target, global: global)
   destinations.each { |directory| FileUtils.mkdir_p(directory) }
   links.each do |source, destination|
     next if File.symlink?(destination)
@@ -157,7 +214,14 @@ def install_skills(paths, target)
     File.symlink(source, destination)
     puts "Instalada: #{destination}"
   end
-  puts 'Codex e Claude Code apontam para os arquivos do AllanCraft.'
+  instructions.each do |path, content|
+    next if File.file?(path) && File.read(path) == content
+
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, content)
+    puts "Ativação configurada: #{path}"
+  end
+  puts 'Skills e instruções de ativação configuradas para Codex e Claude Code.'
 end
 
 case ARGV
@@ -167,18 +231,17 @@ when ['sync']
 when ['validate']
   sync_upstream(check: true)
   validate_skills(skill_paths)
-when ['install'], ['install', '--global']
+else
+  usage = 'Uso: ruby scripts/skills.rb sync | validate | install [--global | --project DIRETÓRIO] [--skip-existing-external]'
+  abort usage unless ARGV.first == 'install'
+  options = ARGV.drop(1)
+  skip_existing_external = !!options.delete('--skip-existing-external')
+  global = options.empty? || options == ['--global']
+  abort usage unless global || (options.length == 2 && options.first == '--project')
+
+  target = global ? Dir.home : File.expand_path(options.last)
+  abort "Projeto ausente: #{target}" unless File.directory?(target)
   sync_upstream(check: true)
   validate_skills(skill_paths)
-  install_skills(skill_paths, Dir.home)
-else
-  if ARGV.length == 3 && ARGV[0, 2] == ['install', '--project']
-    target = File.expand_path(ARGV[2])
-    abort "Projeto ausente: #{target}" unless File.directory?(target)
-    sync_upstream(check: true)
-    validate_skills(skill_paths)
-    install_skills(skill_paths, target)
-  else
-    abort 'Uso: ruby scripts/skills.rb sync | validate | install [--global | --project DIRETÓRIO]'
-  end
+  install_skills(skill_paths, target, global: global, skip_existing_external: skip_existing_external)
 end

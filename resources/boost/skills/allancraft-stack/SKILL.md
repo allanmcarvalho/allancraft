@@ -27,7 +27,7 @@ description: Escolhe e aplica a stack tecnológica preferida do Allan. Use ao in
 ## Aplicação
 
 - Backend Laravel baseado nas funcionalidades nativas e na stack de pacotes do [catálogo](references/packages.md).
-- Frontend Vue e Inertia com TypeScript, Composition API para código novo, Tailwind CSS, Web Awesome, Front Awesome e Font Awesome; consulte `allancraft-vue`, `allancraft-inertia`, `allancraft-frontend` e `allancraft-vueuse`.
+- Frontend Vue e Inertia com TypeScript, Tailwind CSS, Web Awesome, Front Awesome e Font Awesome; consulte `allancraft-vue` para Composition API e convenções de componentes e `allancraft-inertia`, `allancraft-frontend` e `allancraft-vueuse` para a implementação.
 - PostgreSQL como banco padrão de novos projetos e migrações de banco; consulte `allancraft-postgresql`.
 - Para configuração de serviços, ambiente e deploy, leia [Infraestrutura e operação](references/operations.md).
 - Escreva documentação técnica de projeto, changelogs e mensagens de commit em inglês.

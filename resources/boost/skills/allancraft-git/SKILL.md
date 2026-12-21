@@ -1,6 +1,6 @@
 ---
 name: allancraft-git
-description: Configura e mantém repositórios Git, gitignore, arquivos básicos, dependências versionadas, commits e revisão de mudanças.
+description: Configura e mantém Git, branches, pull requests, commits, CI, changelogs, releases, versionamento, gitignore e arquivos básicos do repositório.
 ---
 
 # Git e repositórios

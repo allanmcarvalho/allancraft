@@ -9,6 +9,8 @@ description: Aproveita profundamente VueUse para utilidades reativas, armazename
 
 Antes de criar um composable ou implementar reatividade sobre uma API do navegador, consulte os recursos nativos de Vue e o catálogo do VueUse. Prefira a função existente de VueUse que resolva o requisito. Use um composable próprio para a composição de lógica de domínio ou para integrar recursos que as funções existentes não cobrem.
 
+Quando o projeto adotar Front Awesome, consulte `allancraft-frontend` para aparência, idioma, fuso horário, moeda, localização e formatação. Use os mecanismos compartilhados do pacote nessas responsabilidades; aplique armazenamento VueUse somente ao estado que pertence ao navegador e ainda não possui uma fonte de verdade estabelecida.
+
 1. Confirme a versão instalada de `@vueuse/core` e de eventuais complementos. Consulte a skill oficial `vueuse-functions` e identifique a função pelo objetivo e categoria. Ela inclui um catálogo de funções com arquivos individuais de uso e tipos na pasta `references`, nomeados pela função.
 2. Leia a referência da função escolhida, verifique os parâmetros, tipos, disponibilidade e retorno. Se a documentação importada for de uma versão diferente, consulte a [documentação da versão compatível](https://vueuse.org/functions.html) ou os tipos do pacote instalado.
 3. Importe a função diretamente do pacote indicado e integre-a ao fluxo reativo do componente ou composable. Preserve os contratos do projeto, a inicialização, a limpeza de listeners e timers, e o comportamento em SSR quando aplicável.
@@ -20,7 +22,7 @@ Use esta tabela como entrada para o catálogo oficial. Consulte os detalhes indi
 
 | Necessidade | Exemplos de funções | Decisão |
 | --- | --- | --- |
-| Persistir preferências e filtros do browser | `useLocalStorage`, `useSessionStorage`, `useStorage`, `useStorageAsync` | Escolha o ciclo de vida e o storage adequados; preserve tipos, defaults, chaves e escopo de usuário/projeto. |
+| Persistir estado local e filtros do browser | `useLocalStorage`, `useSessionStorage`, `useStorage`, `useStorageAsync` | Escolha o ciclo de vida e o storage adequados; preserve tipos, defaults, chaves e escopo de usuário/projeto. |
 | Estado compartilhado ou sincronizado | `createGlobalState`, `createSharedComposable`, `syncRef`, `useVModel`, `useToggle`, `useRefHistory` | Use somente quando há um estado realmente compartilhado ou uma necessidade de histórico. |
 | Eventos, atalhos e foco | `useEventListener`, `onClickOutside`, `onKeyStroke`, `useFocus`, `useActiveElement` | Prefira listeners com ciclo de vida gerenciado e considere acessibilidade. |
 | DOM, layout e responsividade | `useElementSize`, `useResizeObserver`, `useIntersectionObserver`, `useElementVisibility`, `useWindowSize`, `useBreakpoints`, `useMediaQuery` | Use classes CSS para layout; use reatividade no script quando os dados realmente alterarem comportamento. |
@@ -36,4 +38,4 @@ Use esta tabela como entrada para o catálogo oficial. Consulte os detalhes indi
 
 ## Armazenamento do navegador
 
-Use `useLocalStorage` para preferências que devem sobreviver ao fechamento da página, `useSessionStorage` para estado restrito à sessão da aba e `useStorage` quando precisar escolher o mecanismo de armazenamento. Defina valores padrão tipados, chaves estáveis e comportamento para valores antigos ou ausentes. Proteja dados sensíveis e mantenha as permissões, os dados canônicos e as decisões de negócio no servidor. Observe SSR, sincronização entre abas e mudanças de identidade do usuário quando pertinentes.
+Use `useLocalStorage` para estado local que deve sobreviver ao fechamento da página, `useSessionStorage` para estado restrito à sessão da aba e `useStorage` quando precisar escolher o mecanismo de armazenamento. Defina valores padrão tipados, chaves estáveis e comportamento para valores antigos ou ausentes. Proteja dados sensíveis e mantenha as permissões, os dados canônicos e as decisões de negócio no servidor. Observe SSR, sincronização entre abas e mudanças de identidade do usuário quando pertinentes.

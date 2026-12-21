@@ -1,6 +1,6 @@
 ---
 name: allancraft-inertia
-description: Trabalha com Inertia.js, páginas renderizadas pelo backend, props, navegação, formulários, erros de validação e integração entre Laravel e o frontend.
+description: Trabalha com Inertia.js, páginas, listagens, CRUD, props, navegação, formulários, erros de validação e integração entre Laravel e o frontend.
 ---
 
 # Inertia
@@ -19,9 +19,10 @@ description: Trabalha com Inertia.js, páginas renderizadas pelo backend, props,
 - Trate as props como contratos de dados tipados. Preserve os nomes do contrato Laravel, envie apenas os dados necessários à página e aplique a autorização no servidor.
 - Utilize closures, props opcionais e deferred props quando o carregamento sob demanda ou a separação do custo inicial beneficiar o usuário. Use partial reloads para atualizar somente os dados que a tarefa exige na mesma página. Extraia objetos que implementem `ProvidesInertiaProperties` quando a montagem de props complexas justificar a responsabilidade separada.
 - Use Dapter e a integração visual do Front Awesome para listagens e tabelas.
+- Verifique o fluxo completo da ação ou formulário até o servidor e de volta à interface. Para operações de escrita, confira a persistência após recarregar, os erros recuperáveis e a possibilidade de corrigir e reenviar sem duplicar o efeito.
 
 ## Comunicação em tempo real
 
 - Para eventos vindos do backend, consulte Mosaicast e use Laravel Reverb/Echo para broadcasting, seguindo as skills oficiais dos pacotes instalados.
 - Centralize `configureEcho` em `resources/js/app.ts`. Nos componentes, use os hooks oficiais de `@laravel/echo-vue`, como `useEcho`, com payloads tipados e gerenciamento da assinatura pelo ciclo de vida do componente.
-- Verifique o caminho completo da ação, do formulário ou evento até o servidor e de volta à interface.
+- Verifique a entrega do evento, a atualização de estado e os casos relevantes de reconexão ou erro.

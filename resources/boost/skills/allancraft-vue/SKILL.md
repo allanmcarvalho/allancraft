@@ -1,11 +1,12 @@
 ---
 name: allancraft-vue
-description: Desenvolve componentes Vue.js, composables, estado reativo e integração TypeScript. Use em arquivos Vue e mudanças de comportamento ou arquitetura no frontend Vue.
+description: Desenvolve e mantém componentes Vue.js, Options API, Composition API, migrações, composables, estado reativo e TypeScript.
 ---
 
 # Vue.js
 
-- Confirme a versão do Vue, o estilo de componentes e o uso de TypeScript no projeto. Use Composition API com `<script setup lang="ts">` em projetos novos e arquivos novos, preservando a API dos componentes Options existentes até uma migração planejada.
+- Confirme a versão do Vue, o estilo de componentes e o uso de TypeScript no projeto. Use Composition API com `<script setup lang="ts">` em projetos novos e arquivos novos, salvo convenção específica do projeto. Preserve a API dos componentes Options existentes até uma migração planejada.
+- Consulte `allancraft-frontend` ao criar ou mudar componentes visíveis e `allancraft-testing` antes de alterar comportamentos.
 - Prefira a organização de frontend do starter kit atual de Laravel/Inertia/Vue: pastas em minúsculas (`kebab-case` em nomes compostos), componentes Vue em `PascalCase`, alias `@/`, `components/`, `composables/`, `layouts/`, `lib/`, `pages/` e `types/`. Organize tipos compartilhados pelo domínio.
 - Para Vue 3, carregue a skill externa `vue-best-practices`, disponível pelo AllanCraft a partir do projeto `vuejs-ai/skills`. Leia o `SKILL.md` e as referências solicitadas por ele. Se houver Options API, consulte também `vue-options-api-best-practices`.
 - Antes de criar utilidades reativas ou abstrair uma API do navegador, carregue `allancraft-vueuse`.
