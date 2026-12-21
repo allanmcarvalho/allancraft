@@ -27,7 +27,7 @@ Registre este repositório como uma origem Composer (enquanto o pacote ainda nã
 
 ```sh
 composer config repositories.allancraft vcs https://github.com/allanmcarvalho/allancraft.git
-composer require allanmcarvalho/allancraft:dev-main --dev
+composer require allanmcarvalho/allancraft:1.x-dev --dev
 php artisan boost:install
 ```
 
